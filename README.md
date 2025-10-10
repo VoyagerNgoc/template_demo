@@ -66,15 +66,12 @@ So sánh hiệu năng và cú pháp của 3 template engines phổ biến trong 
     h3 = product.name
 ```
 
-
----
 # Truy cập
+```
 http://localhost:3000/erb   # ERB template
 http://localhost:3000/haml  # HAML template  
 http://localhost:3000/slim  # SLIM template
 ```
-
----
 
 ## 📊 So Sánh 3 Templates
 
@@ -87,27 +84,15 @@ index_haml.html.haml → 144 lines, 5,036 chars (-27% lines, -30% chars)
 index_slim.html.slim → 144 lines, 4,958 chars (-27% lines, -31% chars)
 ```
 
-**Shared CSS:**
-```
-products.css → 460 lines, 6,522 chars (dùng chung cho cả 3)
-```
-
-**Total (template + CSS):**
-```
-ERB + CSS:  656 lines, 13,678 chars
-HAML + CSS: 604 lines, 11,558 chars (-8%)
-SLIM + CSS: 604 lines, 11,480 chars (-16%)
-```
-
 ### Đặc Điểm
 
 | Feature | ERB | HAML | SLIM |
 |---------|-----|------|------|
-| **Performance** | ⚡⚡⚡ Fastest | ⚡⚡ Slowest | ⚡⚡⚡ Fast |
+| **Hiệu năng** | ⚡⚡⚡ Fastest | ⚡⚡ Slowest | ⚡⚡⚡ Fast |
 | **Code Size** | ❌ Longest | ✅ Short | ✅✅ Shortest |
-| **Learning Curve** | ✅✅✅ Easy | ✅✅ Medium | ✅✅ Medium |
-| **Readability** | ⭐⭐⭐ Good | ⭐⭐⭐⭐ Great | ⭐⭐⭐⭐ Great |
-| **Community** | ✅✅✅ Huge | ✅✅ Large | ✅ Medium |
+| **Dễ học** | ✅✅✅ Easy | ✅✅ Medium | ✅✅ Medium |
+| **Dễ đọc** | ⭐⭐⭐ Good | ⭐⭐⭐⭐ Great | ⭐⭐⭐⭐ Great |
+| **Cộng đồng hỗ trợ** | ✅✅✅ Huge | ✅✅ Large | ✅ Medium |
 | **Auto-close tags** | ❌ Manual | ✅ Yes | ✅ Yes |
 
 
