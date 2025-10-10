@@ -17,6 +17,19 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
+# Template engines for comparison
+gem "haml"
+gem "slim"
+
+# Performance profiling
+gem "rack-mini-profiler"
+gem "memory_profiler"
+gem "stackprof"
+gem "benchmark-ips"        # For advanced benchmarking
+
+# Faker for generating test data
+gem "faker"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

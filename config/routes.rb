@@ -11,4 +11,11 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # Template engine comparison routes
+  get "erb", to: "products#erb_view"
+  get "haml", to: "products#haml_view"
+  get "slim", to: "products#slim_view"
+  
+  root "products#erb_view"
 end

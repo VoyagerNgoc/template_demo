@@ -1,0 +1,196 @@
+<div class="container">
+  <!-- Header Section -->
+  <header class="page-header">
+    <h1>Product Catalog - ERB Template</h1>
+    <div class="template-info">
+      <span class="badge erb-badge">Template: ERB (.html.erb)</span>
+      <span class="badge">Total Products: <%= @total_products %></span>
+      <span class="badge">In Stock: <%= @in_stock_count %></span>
+      <span class="badge">Avg Rating: <%= @avg_rating %> ★</span>
+    </div>
+    <nav class="template-navigation">
+      <%= link_to "ERB Version", erb_path, class: "nav-link active" %>
+      <%= link_to "HAML Version", haml_path, class: "nav-link" %>
+      <%= link_to "SLIM Version", slim_path, class: "nav-link" %>
+    </nav>
+  </header>
+
+  <!-- Featured Products Section -->
+  <% if @featured_products.any? %>
+    <section class="featured-section">
+      <h2>Featured Products</h2>
+      <div class="featured-grid">
+        <% @featured_products.each do |product| %>
+          <div class="featured-card">
+            <div class="featured-badge">Featured</div>
+            <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-image">
+            <h3><%= product.name %></h3>
+            <div class="price-section">
+              <span class="original-price">$<%= number_with_precision(product.price, precision: 2) %></span>
+              <span class="discounted-price">$<%= number_with_precision(product.discounted_price, precision: 2) %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <!-- Filters Section -->
+  <aside class="filters-sidebar">
+    <h3>Filters</h3>
+    
+    <div class="filter-group">
+      <h4>Categories</h4>
+      <ul class="filter-list">
+        <% @categories.each do |category| %>
+          <li>
+            <label>
+              <input type="checkbox" name="category[]" value="<%= category %>">
+              <span><%= category %></span>
+              <span class="count">(<%= Product.by_category(category).count %>)</span>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+    <div class="filter-group">
+      <h4>Brands</h4>
+      <ul class="filter-list">
+        <% @brands.each do |brand| %>
+          <li>
+            <label>
+              <input type="checkbox" name="brand[]" value="<%= brand %>">
+              <span><%= brand %></span>
+              <span class="count">(<%= Product.by_brand(brand).count %>)</span>
+            </label>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+    <div class="filter-group">
+      <h4>Price Range</h4>
+      <div class="price-range">
+        <input type="range" min="0" max="1000" value="500" class="slider">
+        <div class="price-values">
+          <span>$0</span>
+          <span>$1000</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Products Grid -->
+  <main class="products-main">
+    <div class="products-header">
+      <h2>All Products (<%= @products.count %>)</h2>
+      <div class="sort-controls">
+        <label for="sort">Sort by:</label>
+        <select name="sort" id="sort">
+          <option value="name">Name</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      <% @products.each do |product| %>
+        <article class="product-card <%= 'out-of-stock' unless product.in_stock? %>">
+          <div class="product-image-wrapper">
+            <img src="<%= product.image_url %>" alt="<%= product.name %>" class="product-image">
+            <% if product.featured %>
+              <span class="badge-featured">Featured</span>
+            <% end %>
+            <% unless product.in_stock? %>
+              <span class="badge-stock">Out of Stock</span>
+            <% end %>
+          </div>
+
+          <div class="product-info">
+            <h3 class="product-name"><%= product.name %></h3>
+            
+            <div class="product-meta">
+              <span class="category"><%= product.category %></span>
+              <span class="brand"><%= product.brand %></span>
+            </div>
+
+            <div class="product-description">
+              <%= truncate(product.description, length: 150) %>
+            </div>
+
+            <div class="product-details">
+              <div class="detail-item">
+                <strong>SKU:</strong> <%= product.sku %>
+              </div>
+              <% if product.color.present? %>
+                <div class="detail-item">
+                  <strong>Color:</strong> <%= product.color %>
+                </div>
+              <% end %>
+              <% if product.size.present? %>
+                <div class="detail-item">
+                  <strong>Size:</strong> <%= product.size %>
+                </div>
+              <% end %>
+            </div>
+
+            <div class="rating">
+              <% if product.rating %>
+                <div class="stars">
+                  <% 5.times do |i| %>
+                    <span class="<%= i < product.rating.floor ? 'star-filled' : 'star-empty' %>">★</span>
+                  <% end %>
+                </div>
+                <span class="rating-value"><%= number_with_precision(product.rating, precision: 1) %></span>
+              <% else %>
+                <span class="no-rating">No ratings yet</span>
+              <% end %>
+            </div>
+
+            <div class="product-footer">
+              <div class="price">
+                <% if product.featured %>
+                  <span class="original-price">$<%= number_with_precision(product.price, precision: 2) %></span>
+                  <span class="current-price">$<%= number_with_precision(product.discounted_price, precision: 2) %></span>
+                <% else %>
+                  <span class="current-price">$<%= number_with_precision(product.price, precision: 2) %></span>
+                <% end %>
+              </div>
+
+              <div class="stock-info">
+                <span class="stock-status <%= product.stock_status.downcase.gsub(' ', '-') %>">
+                  <%= product.stock_status %>
+                </span>
+                <% if product.in_stock? %>
+                  <span class="stock-count"><%= product.stock %> available</span>
+                <% end %>
+              </div>
+
+              <div class="actions">
+                <% if product.in_stock? %>
+                  <button class="btn btn-primary">Add to Cart</button>
+                  <button class="btn btn-secondary">Quick View</button>
+                <% else %>
+                  <button class="btn btn-disabled" disabled>Out of Stock</button>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="page-footer">
+    <div class="footer-content">
+      <p>Displaying <%= @products.count %> products</p>
+      <p>Template Engine: <strong>ERB</strong></p>
+      <p>Check the Rack Mini Profiler badge on the left for performance metrics</p>
+    </div>
+  </footer>
+</div>
+

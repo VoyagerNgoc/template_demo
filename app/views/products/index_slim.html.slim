@@ -1,0 +1,144 @@
+.container
+  / Header Section
+  header.page-header
+    h1 Product Catalog - SLIM Template
+    .template-info
+      span.badge.slim-badge Template: SLIM (.html.slim)
+      span.badge = "Total Products: #{@total_products}"
+      span.badge = "In Stock: #{@in_stock_count}"
+      span.badge = "Avg Rating: #{@avg_rating} ★"
+    nav.template-navigation
+      = link_to "ERB Version", erb_path, class: "nav-link"
+      = link_to "HAML Version", haml_path, class: "nav-link"
+      = link_to "SLIM Version", slim_path, class: "nav-link active"
+
+  / Featured Products Section
+  - if @featured_products.any?
+    section.featured-section
+      h2 Featured Products
+      .featured-grid
+        - @featured_products.each do |product|
+          .featured-card
+            .featured-badge Featured
+            img.product-image src=product.image_url alt=product.name
+            h3 = product.name
+            .price-section
+              span.original-price = "$#{number_with_precision(product.price, precision: 2)}"
+              span.discounted-price = "$#{number_with_precision(product.discounted_price, precision: 2)}"
+
+  / Filters Section
+  aside.filters-sidebar
+    h3 Filters
+    
+    .filter-group
+      h4 Categories
+      ul.filter-list
+        - @categories.each do |category|
+          li
+            label
+              input type="checkbox" name="category[]" value=category
+              span = category
+              span.count = "(#{Product.by_category(category).count})"
+
+    .filter-group
+      h4 Brands
+      ul.filter-list
+        - @brands.each do |brand|
+          li
+            label
+              input type="checkbox" name="brand[]" value=brand
+              span = brand
+              span.count = "(#{Product.by_brand(brand).count})"
+
+    .filter-group
+      h4 Price Range
+      .price-range
+        input.slider type="range" min="0" max="1000" value="500"
+        .price-values
+          span $0
+          span $1000
+
+  / Main Products Grid
+  main.products-main
+    .products-header
+      h2 = "All Products (#{@products.count})"
+      .sort-controls
+        label for="sort" Sort by:
+        select name="sort" id="sort"
+          option value="name" Name
+          option value="price_asc" Price: Low to High
+          option value="price_desc" Price: High to Low
+          option value="rating" Rating
+
+    .products-grid
+      - @products.each do |product|
+        article.product-card class=("out-of-stock" unless product.in_stock?)
+          .product-image-wrapper
+            img.product-image src=product.image_url alt=product.name
+            - if product.featured
+              span.badge-featured Featured
+            - unless product.in_stock?
+              span.badge-stock Out of Stock
+
+          .product-info
+            h3.product-name = product.name
+            
+            .product-meta
+              span.category = product.category
+              span.brand = product.brand
+
+            .product-description
+              = truncate(product.description, length: 150)
+
+            .product-details
+              .detail-item
+                strong SKU:
+                = " #{product.sku}"
+              - if product.color.present?
+                .detail-item
+                  strong Color:
+                  = " #{product.color}"
+              - if product.size.present?
+                .detail-item
+                  strong Size:
+                  = " #{product.size}"
+
+            .rating
+              - if product.rating
+                .stars
+                  - 5.times do |i|
+                    span class=(i < product.rating.floor ? 'star-filled' : 'star-empty') ★
+                span.rating-value = number_with_precision(product.rating, precision: 1)
+              - else
+                span.no-rating No ratings yet
+
+            .product-footer
+              .price
+                - if product.featured
+                  span.original-price = "$#{number_with_precision(product.price, precision: 2)}"
+                  span.current-price = "$#{number_with_precision(product.discounted_price, precision: 2)}"
+                - else
+                  span.current-price = "$#{number_with_precision(product.price, precision: 2)}"
+
+              .stock-info
+                span.stock-status class=product.stock_status.downcase.gsub(' ', '-')
+                  = product.stock_status
+                - if product.in_stock?
+                  span.stock-count = "#{product.stock} available"
+
+              .actions
+                - if product.in_stock?
+                  button.btn.btn-primary Add to Cart
+                  button.btn.btn-secondary Quick View
+                - else
+                  button.btn.btn-disabled disabled="disabled" Out of Stock
+
+  / Footer Section
+  footer.page-footer
+    .footer-content
+      p = "Displaying #{@products.count} products"
+      p
+        | Template Engine: 
+        strong SLIM
+      p Check the Rack Mini Profiler badge on the left for performance metrics
+
